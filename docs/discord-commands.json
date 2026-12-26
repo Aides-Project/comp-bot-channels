@@ -1,0 +1,91 @@
+[
+  {
+    "name": "bind",
+    "type": 1,
+    "description": "Request a workspace binding for this Discord account and channel.",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1
+    ],
+    "options": [
+      {
+        "name": "code",
+        "description": "Single-use code shown in Aides",
+        "type": 3,
+        "required": true,
+        "min_length": 10,
+        "max_length": 10
+      },
+      {
+        "name": "notify",
+        "description": "Allow approved notices and replies visible to this server text channel",
+        "type": 5,
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "deliver",
+    "type": 1,
+    "description": "Submit text to your bound inbox as external data.",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1
+    ],
+    "options": [
+      {
+        "name": "text",
+        "description": "Message for the inbox",
+        "type": 3,
+        "required": true,
+        "min_length": 1,
+        "max_length": 4000
+      }
+    ]
+  },
+  {
+    "name": "receipt",
+    "type": 1,
+    "description": "Check one of your own delivery receipts.",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1
+    ],
+    "options": [
+      {
+        "name": "id",
+        "description": "Delivery receipt UUID",
+        "type": 3,
+        "required": true,
+        "min_length": 36,
+        "max_length": 36
+      }
+    ]
+  },
+  {
+    "name": "unsubscribe",
+    "type": 1,
+    "description": "Stop approved notices and replies to this channel.",
+    "integration_types": [
+      0,
+      1
+    ],
+    "contexts": [
+      0,
+      1
+    ],
+    "options": []
+  }
+]

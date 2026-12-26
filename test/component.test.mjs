@@ -91,3 +91,19 @@ for (const [id,origin] of Object.entries(providers)) {
     }
   })
 }
+
+test('operator registration covers only the documented Discord commands', () => {
+  const commands = JSON.parse(readFileSync(new URL('../docs/discord-commands.json', import.meta.url)))
+  const expected = {bind:['code'],deliver:['text'],receipt:['id'],unsubscribe:[]}
+  assert.deepEqual(commands.map(c => c.name), Object.keys(expected))
+  for (const command of commands) {
+    assert.equal(command.type, 1)
+    assert.deepEqual(command.integration_types, [0,1])
+    assert.deepEqual(command.contexts, [0,1])
+    assert.deepEqual(command.options.filter(o => o.required).map(o => o.name), expected[command.name])
+  }
+  const bind = commands[0].options
+  assert.equal(bind[0].min_length, 10)
+  assert.equal(bind[0].max_length, 10)
+  assert.deepEqual(bind.filter(o => o.name === 'notify').map(o => [o.type, o.required]), [[5,false]])
+})

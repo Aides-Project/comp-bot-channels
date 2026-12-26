@@ -40,7 +40,7 @@
 
 ## 使用条件 {#requirements}
 
-主机与客户端都需 Aides 0.8.3 或更高版本，支持原生页面第 4 版、宿主服务第 1 版、ecosystemServices 第 2 版和 serviceGroups 第 1 版。构建需包含两种专用适配。生产环境仅使用获准目录。本地候选包尚未公开发行或获得平台准入。
+主机与客户端都需 Aides 0.8.3 或更高版本，支持原生页面第 4 版、宿主服务第 1 版、ecosystemServices 第 2 版和 serviceGroups 第 1 版。构建需包含两种专用适配。生产环境仅使用获准目录。平台准入仍待批准。
 
 工作区主机需保持在线。Discord 需要已注册命令和 Gateway 连接。主动发送另需服务器已安装机器人且具有频道权限。**有权查看该文字频道的成员均可看到正文。** Discord 私聊仅接受命令。Telegram 需要用户主动启动私聊和独占的长轮询接收。组件无需另付费，平台限额、条款和运营费用请独立核对。
 
@@ -54,7 +54,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。[公共工作流版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)在替代版本通过审查并可获取前保持不变。本地联调请把 AIDES_COMPONENT_CLI 设为支持 serviceGroups 第 1 版的候选工具绝对路径，按[英文开发步骤](README.md#development)运行。旧版公开工具本身无法证明宿主兼容。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查，另行核对主机与客户端的兼容性。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 将 AIDES_DEBUG_SERVER 设为同版调试 AidesServer 的绝对路径，运行 `node test/isolated.mjs dist/bot-channels-1.0.0.zip`。该测试在本机回环主机创建两个临时客户端身份，使用只收件的合成连接，验证跨端审批、读取小组件、断开和卸载，全程不建立平台会话。请另在已安装的客户端核对两种语言下的收件箱与小组件。覆盖空数据、拒绝、断线、重复事件、变更收件人、重新授权和移除。专用宿主面板须单独实测。升级失败应保留可用安装。
 

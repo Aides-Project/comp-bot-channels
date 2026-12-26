@@ -1,0 +1,60 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.discord.name",
+  "accessibility": "@l10n:tile.discord.access",
+  "target": "discord",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "dataSources": [
+    {
+      "id": "status", "operation": "status", "name": "@l10n:widget.discord.name",
+      "input": { "resource": "discord" }
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.status" },
+        {
+          "type": "badge", "source": "status", "fields": ["status"],
+          "columns": { "status": { "label": "@l10n:tile.status", "format": "text" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat", "title": "@l10n:tile.pending", "source": "status", "fields": ["pending"],
+          "columns": { "pending": { "label": "@l10n:tile.pending", "format": "decimal", "scale": 0 } }
+        },
+        {
+          "type": "stat", "title": "@l10n:tile.unknown", "source": "status", "fields": ["unknown"],
+          "columns": { "unknown": { "label": "@l10n:tile.unknown", "format": "decimal", "scale": 0 } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.gap" },
+        {
+          "type": "text", "source": "status", "fields": ["gap"],
+          "columns": { "gap": { "label": "@l10n:tile.gap", "format": "text" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.updated" },
+        {
+          "type": "text", "source": "status", "fields": ["updated"],
+          "columns": { "updated": { "label": "@l10n:tile.updated", "format": "dateTime", "timeZone": "local" } }
+        }
+      ]
+    },
+    { "type": "text", "text": "@l10n:tile.scope" }
+  ]
+}

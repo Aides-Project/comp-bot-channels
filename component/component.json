@@ -1,16 +1,82 @@
 {
   "schemaVersion": 1,
   "id": "bot-channels",
-  "name": "bot-channels",
+  "name": "Bot Channels",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Prepare notifications for selected Discord and Telegram recipients.",
+  "minAidesVersion": "0.8.3",
+  "description": "Receive Discord and Telegram commands and review each reply or status notification before sending.",
   "license": "MIT",
+  "keywords": [
+    "Discord",
+    "Telegram",
+    "subscriptions",
+    "机器人",
+    "订阅",
+    "通知"
+  ],
+  "connectors": [
+    {
+      "id": "discord",
+      "name": "Discord",
+      "entry": "connector/discord.json"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "entry": "connector/telegram.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "discord",
+      "name": "Discord inbox",
+      "entry": "views/discord.json",
+      "requires": [
+        "connector:discord"
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram inbox",
+      "entry": "views/telegram.json",
+      "requires": [
+        "connector:telegram"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "discord",
+      "name": "Discord status",
+      "entry": "widgets/discord.json",
+      "requires": [
+        "connector:discord"
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram status",
+      "entry": "widgets/telegram.json",
+      "requires": [
+        "connector:telegram"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "bot-channels",
+      "name": "Guide me through bot notifications",
+      "entry": "skills/bot-channels/SKILL.md",
+      "aliases": [
+        "Discord notification",
+        "Telegram notification",
+        "机器人通知指引",
+        "频道订阅提醒"
+      ],
+      "examples": [
+        "Tell my subscribed channel the project is complete.",
+        "给我订阅的频道发项目完成提醒"
+      ]
     }
   ]
 }

@@ -1,0 +1,1441 @@
+{
+  "connections": [
+    {
+      "id": "telegram",
+      "origin": "https://api.telegram.org"
+    }
+  ],
+  "resources": [
+    {
+      "id": "telegram",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "bindcode",
+      "name": "Create a one-time binding code",
+      "aliases": [
+        "生成一次性绑定码"
+      ],
+      "description": "Create a one-time binding code. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "expires": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "area": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "code",
+          "expires",
+          "bot",
+          "area"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "confirm",
+      "name": "Confirm the sender and chat",
+      "aliases": [
+        "核对并绑定发送者与会话"
+      ],
+      "description": "Confirm the sender and chat. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "proposal": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "chat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "guild": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          },
+          "consent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resource",
+          "proposal",
+          "sender",
+          "chat",
+          "guild",
+          "consent"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "bound"
+            ]
+          }
+        },
+        "required": [
+          "binding",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "inbox",
+      "name": "Review private deliveries",
+      "aliases": [
+        "查看私聊来信"
+      ],
+      "description": "Review private deliveries. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "bot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "area": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "connecting",
+              "ready",
+              "offline",
+              "conflict",
+              "paused"
+            ]
+          },
+          "gap": {
+            "type": "boolean"
+          },
+          "updated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "proposals": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 128,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "sender": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "chat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "guild": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "consent": {
+                  "type": "boolean"
+                },
+                "expires": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "sender",
+                "chat",
+                "guild",
+                "consent",
+                "expires"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "bindings": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "sender": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "chat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "guild": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "consent": {
+                  "type": "boolean"
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "since": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "sender",
+                "chat",
+                "guild",
+                "consent",
+                "muted",
+                "since"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "messages": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "binding": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "sender": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "chat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "guild": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 20
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "received": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "received"
+                  ]
+                },
+                "expires": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "binding",
+                "sender",
+                "chat",
+                "guild",
+                "text",
+                "received",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "platform",
+          "bot",
+          "area",
+          "status",
+          "gap",
+          "updated",
+          "proposals",
+          "bindings",
+          "messages"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "mute",
+      "name": "Change notification mute",
+      "aliases": [
+        "更改通知静音"
+      ],
+      "description": "Change notification mute. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "muted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resource",
+          "binding",
+          "muted"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "muted",
+              "active"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "unbind",
+      "name": "Remove chat binding",
+      "aliases": [
+        "解除会话绑定"
+      ],
+      "description": "Remove chat binding. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "resource",
+          "binding"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "removed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "delete",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "delete",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "dismiss",
+      "name": "Delete an inbox message",
+      "aliases": [
+        "删除来信"
+      ],
+      "description": "Delete an inbox message. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "resource",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "removed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "delete",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "delete",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "outbox",
+      "name": "Review active subscriptions and delivery status",
+      "aliases": [
+        "查看订阅与投递状态"
+      ],
+      "description": "Review active subscriptions and delivery status. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "subscriptions": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 256,
+            "items": {
+              "type": "object",
+              "properties": {
+                "binding": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "bot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "sender": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "chat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "subscription": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "event": {
+                  "type": "string",
+                  "enum": [
+                    "project.completed",
+                    "task.completed",
+                    "task.failed"
+                  ]
+                },
+                "fields": {
+                  "type": "string",
+                  "enum": [
+                    "status"
+                  ]
+                },
+                "template": {
+                  "type": "string",
+                  "enum": [
+                    "status.en",
+                    "status.zh"
+                  ]
+                },
+                "expiresAt": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "binding",
+                "bot",
+                "sender",
+                "chat",
+                "subscription",
+                "event",
+                "fields",
+                "template",
+                "expiresAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "deliveries": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "binding": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "receipt": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                },
+                "event": {
+                  "type": "string",
+                  "enum": [
+                    "project.completed",
+                    "task.completed",
+                    "task.failed",
+                    "reply"
+                  ]
+                },
+                "eventID": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "sent",
+                    "failed",
+                    "rateLimited",
+                    "unknown",
+                    "queued",
+                    "cancelled"
+                  ]
+                },
+                "updatedAt": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "messageID": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "retryAt": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "binding",
+                "receipt",
+                "event",
+                "eventID",
+                "status",
+                "updatedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "subscriptions",
+          "deliveries",
+          "unknown"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "subscribe",
+      "name": "Approve a status subscription",
+      "aliases": [
+        "批准状态订阅"
+      ],
+      "description": "Approve a status subscription. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "bot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "chat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "project.completed",
+              "task.completed",
+              "task.failed"
+            ]
+          },
+          "fields": {
+            "type": "string",
+            "enum": [
+              "status"
+            ]
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "status.en",
+              "status.zh"
+            ]
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "1h",
+              "1d",
+              "7d"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "binding",
+          "bot",
+          "sender",
+          "chat",
+          "event",
+          "fields",
+          "template",
+          "duration"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "subscribed"
+            ]
+          },
+          "subscription": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "subscription",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "unsubscribe",
+      "name": "Cancel a subscription",
+      "aliases": [
+        "取消订阅"
+      ],
+      "description": "Cancel a subscription. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "bot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "chat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "subscription": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "resource",
+          "binding",
+          "bot",
+          "sender",
+          "chat",
+          "subscription"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "unsubscribed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "notify",
+      "name": "Send the approved status",
+      "aliases": [
+        "发送已批准的状态"
+      ],
+      "description": "Send the approved status. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "bot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "chat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "subscription": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "project.completed",
+              "task.completed",
+              "task.failed"
+            ]
+          },
+          "eventID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "resource",
+          "binding",
+          "bot",
+          "sender",
+          "chat",
+          "subscription",
+          "event",
+          "eventID",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "receipt": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "project.completed",
+              "task.completed",
+              "task.failed",
+              "reply"
+            ]
+          },
+          "eventID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "failed",
+              "rateLimited",
+              "unknown",
+              "queued",
+              "cancelled"
+            ]
+          },
+          "updatedAt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "messageID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "retryAt": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "binding",
+          "receipt",
+          "event",
+          "eventID",
+          "status",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "send",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "reply",
+      "name": "Send a private reply",
+      "aliases": [
+        "发送私聊回复"
+      ],
+      "description": "Send a private reply. Telegram private chat only. Review the bot and recipient in the workspace.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "bot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "chat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "eventID": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "resource",
+          "binding",
+          "bot",
+          "sender",
+          "chat",
+          "eventID",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "receipt": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "project.completed",
+              "task.completed",
+              "task.failed",
+              "reply"
+            ]
+          },
+          "eventID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "failed",
+              "rateLimited",
+              "unknown",
+              "queued",
+              "cancelled"
+            ]
+          },
+          "updatedAt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "messageID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "retryAt": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "binding",
+          "receipt",
+          "event",
+          "eventID",
+          "status",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "send",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Read local inbox counts and connection status",
+      "aliases": [
+        "查看本地收件数和连接状态"
+      ],
+      "description": "Read this Area’s Telegram counters, connection state, gap warning and last update from the workspace host. No message text or identities.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "telegram"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "pending": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "connecting",
+              "ready",
+              "offline",
+              "conflict",
+              "paused"
+            ]
+          },
+          "gap": {
+            "type": "boolean"
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "pending",
+          "status",
+          "gap",
+          "unknown",
+          "updated"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "connection": "telegram",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "telegram"
+        }
+      },
+      "resources": [
+        "telegram"
+      ]
+    }
+  ]
+}

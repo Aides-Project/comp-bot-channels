@@ -40,7 +40,7 @@ Check that the event actually happened. Choose the matching subscription and ent
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4, host service v1, ecosystemServices v2 and serviceGroups v1 on both ends. Both dedicated adapters must be supported by the build. Use an approved catalog in production. This local candidate has no public distribution or provider approval.
+Use Aides 0.8.3 or later with presentation 4, host service v1, ecosystemServices v2 and serviceGroups v1 on both ends. Both dedicated adapters must be supported by the build. Use an approved catalog in production. Provider approval remains pending.
 
 Keep the workspace host online. Discord needs registered commands and Gateway access. Outbound messages require a server-installed bot with channel permissions. **Everyone with access to that text channel can see the message.** A Discord direct chat accepts commands only. Telegram requires a user-started private chat and an exclusive long-poll consumer. No component purchase is required. Check provider limits, terms and any operator costs separately.
 
@@ -54,7 +54,7 @@ If offline, check host connectivity and look for a gap warning. After a conflict
 
 ## Development
 
-Use Node.js 24.12 or later. Keep [the public workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) unchanged until a reviewed replacement is available. For this candidate set AIDES_COMPONENT_CLI to the absolute cli/index.mts path in a matching local tools checkout with serviceGroups v1. The older public pin alone cannot establish host compatibility.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify host and client support separately. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect component

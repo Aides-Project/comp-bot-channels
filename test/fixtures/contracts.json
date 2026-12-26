@@ -1,0 +1,3360 @@
+[
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "code": "ABCDE23456",
+      "expires": 1800000300,
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "code": "ABCDE23456",
+      "expires": 1800000300,
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "status": "bound"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true,
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "24",
+      "guild": "19",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "status": "bound",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "platform": "discord",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000
+        }
+      ]
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "platform": "discord",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000
+        }
+      ],
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "muted"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true,
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "muted",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "removed"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "removed",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "removed"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "removed",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "subscriptions": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "bot": "47",
+          "sender": "52",
+          "chat": "24",
+          "subscription": "11111111-1111-4111-8111-000000000004",
+          "event": "project.completed",
+          "fields": "status",
+          "template": "status.en",
+          "expiresAt": 1800003600,
+          "guild": "19"
+        }
+      ],
+      "deliveries": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "receipt": "11111111-1111-4111-8111-000000000005",
+          "event": "project.completed",
+          "eventID": "project-1",
+          "status": "sent",
+          "messageID": "92",
+          "updatedAt": 1800000000
+        }
+      ],
+      "unknown": 0
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "subscriptions": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "bot": "47",
+          "sender": "52",
+          "chat": "24",
+          "subscription": "11111111-1111-4111-8111-000000000004",
+          "event": "project.completed",
+          "fields": "status",
+          "template": "status.en",
+          "expiresAt": 1800003600,
+          "guild": "19"
+        }
+      ],
+      "deliveries": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "receipt": "11111111-1111-4111-8111-000000000005",
+          "event": "project.completed",
+          "eventID": "project-1",
+          "status": "sent",
+          "messageID": "92",
+          "updatedAt": 1800000000
+        }
+      ],
+      "unknown": 0,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "subscribed",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "expiresAt": 1800003600
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "url": "https://example.invalid",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "subscribed",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "expiresAt": 1800003600,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "unsubscribed"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "url": "https://example.invalid",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "unsubscribed",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "url": "https://example.invalid",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "reply",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "url": "https://example.invalid",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": "19"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "reply",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "guild": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "guild": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "guild": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "24",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "guild": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "platform": "discord",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000,
+          "expires": 1800086400
+        }
+      ]
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "platform": "discord",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "24",
+          "guild": "19",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000,
+          "expires": -1
+        }
+      ]
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "pending": 0,
+      "status": "connecting",
+      "gap": false,
+      "unknown": 0,
+      "updated": 0
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord",
+      "chat": "24"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": -1,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "error",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": -1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": "false",
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": -1
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000,
+      "sender": "52"
+    }
+  },
+  {
+    "connector": "discord",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000,
+      "text": "sample"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "code": "ABCDE23456",
+      "expires": 1800000300,
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "bindcode",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "code": "ABCDE23456",
+      "expires": 1800000300,
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "status": "bound"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true,
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "discord",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "confirm",
+    "input": {
+      "resource": "telegram",
+      "proposal": "11111111-1111-4111-8111-000000000001",
+      "sender": "52",
+      "chat": "52",
+      "guild": "",
+      "consent": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "status": "bound",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "platform": "telegram",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000
+        }
+      ]
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "platform": "telegram",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000
+        }
+      ],
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "muted"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true,
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "mute",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "muted": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "muted",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "removed"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unbind",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "removed",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "removed"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "discord",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "dismiss",
+    "input": {
+      "resource": "telegram",
+      "message": "11111111-1111-4111-8111-000000000003"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "removed",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "subscriptions": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "bot": "47",
+          "sender": "52",
+          "chat": "52",
+          "subscription": "11111111-1111-4111-8111-000000000004",
+          "event": "project.completed",
+          "fields": "status",
+          "template": "status.en",
+          "expiresAt": 1800003600
+        }
+      ],
+      "deliveries": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "receipt": "11111111-1111-4111-8111-000000000005",
+          "event": "project.completed",
+          "eventID": "project-1",
+          "status": "sent",
+          "messageID": "92",
+          "updatedAt": 1800000000
+        }
+      ],
+      "unknown": 0
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "outbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "subscriptions": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "bot": "47",
+          "sender": "52",
+          "chat": "52",
+          "subscription": "11111111-1111-4111-8111-000000000004",
+          "event": "project.completed",
+          "fields": "status",
+          "template": "status.en",
+          "expiresAt": 1800003600
+        }
+      ],
+      "deliveries": [
+        {
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "receipt": "11111111-1111-4111-8111-000000000005",
+          "event": "project.completed",
+          "eventID": "project-1",
+          "status": "sent",
+          "messageID": "92",
+          "updatedAt": 1800000000
+        }
+      ],
+      "unknown": 0,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "subscribed",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "expiresAt": 1800003600
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "subscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "event": "project.completed",
+      "fields": "status",
+      "template": "status.en",
+      "duration": "1h"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "subscribed",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "expiresAt": 1800003600,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "unsubscribed"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "unsubscribe",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "unsubscribed",
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed.",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "notify",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "subscription": "11111111-1111-4111-8111-000000000004",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "body": "Project completed."
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "project.completed",
+      "eventID": "project-1",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "reply",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received.",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "discord",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "reply",
+    "input": {
+      "resource": "telegram",
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "bot": "47",
+      "sender": "52",
+      "chat": "52",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "body": "Received."
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "binding": "11111111-1111-4111-8111-000000000002",
+      "receipt": "11111111-1111-4111-8111-000000000005",
+      "event": "reply",
+      "eventID": "11111111-1111-4111-8111-000000000003",
+      "status": "sent",
+      "messageID": "92",
+      "updatedAt": 1800000000,
+      "token": "blocked"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "platform": "telegram",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000,
+          "expires": 1800086400
+        }
+      ]
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "inbox",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "platform": "telegram",
+      "bot": "47",
+      "area": "11111111-1111-4111-8111-000000000006",
+      "status": "ready",
+      "gap": false,
+      "updated": 1800000000,
+      "proposals": [],
+      "bindings": [
+        {
+          "id": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "consent": true,
+          "muted": false,
+          "since": 1799999980
+        }
+      ],
+      "messages": [
+        {
+          "id": "11111111-1111-4111-8111-000000000003",
+          "binding": "11111111-1111-4111-8111-000000000002",
+          "sender": "52",
+          "chat": "52",
+          "guild": "",
+          "text": "Hello",
+          "status": "received",
+          "received": 1800000000,
+          "expires": -1
+        }
+      ]
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "pending": 0,
+      "status": "connecting",
+      "gap": false,
+      "unknown": 0,
+      "updated": 0
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "discord"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram",
+      "chat": "24"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": -1,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "error",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": -1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": "false",
+      "unknown": 1,
+      "updated": 1800000000
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": -1
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000,
+      "sender": "52"
+    }
+  },
+  {
+    "connector": "telegram",
+    "operation": "status",
+    "input": {
+      "resource": "telegram"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "pending": 3,
+      "status": "offline",
+      "gap": true,
+      "unknown": 1,
+      "updated": 1800000000,
+      "text": "sample"
+    }
+  }
+]

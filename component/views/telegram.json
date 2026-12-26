@@ -1,0 +1,173 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.telegram.name",
+  "accessibility": "@l10n:page.telegram.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "proposal": "",
+    "sender": "",
+    "chat": "",
+    "guild": "",
+    "consent": false,
+    "binding": "",
+    "muted": false,
+    "message": "",
+    "bot": "",
+    "event": "",
+    "fields": "",
+    "template": "",
+    "duration": "",
+    "subscription": "",
+    "eventID": "",
+    "body": ""
+  },
+  "actions": [
+    {
+      "id": "bindcode",
+      "operation": "bindcode",
+      "name": "@l10n:page.bindcode",
+      "input": {
+        "resource": "telegram"
+      }
+    },
+    {
+      "id": "confirm",
+      "operation": "confirm",
+      "name": "@l10n:page.confirm",
+      "input": {
+        "resource": "telegram",
+        "proposal": "$state.proposal",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "guild": "$state.guild",
+        "consent": "$state.consent"
+      }
+    },
+    {
+      "id": "inbox",
+      "operation": "inbox",
+      "name": "@l10n:page.inbox",
+      "input": {
+        "resource": "telegram"
+      }
+    },
+    {
+      "id": "mute",
+      "operation": "mute",
+      "name": "@l10n:page.mute",
+      "input": {
+        "resource": "telegram",
+        "binding": "$state.binding",
+        "muted": "$state.muted"
+      }
+    },
+    {
+      "id": "unbind",
+      "operation": "unbind",
+      "name": "@l10n:page.unbind",
+      "input": {
+        "resource": "telegram",
+        "binding": "$state.binding"
+      }
+    },
+    {
+      "id": "dismiss",
+      "operation": "dismiss",
+      "name": "@l10n:page.dismiss",
+      "input": {
+        "resource": "telegram",
+        "message": "$state.message"
+      }
+    },
+    {
+      "id": "outbox",
+      "operation": "outbox",
+      "name": "@l10n:page.outbox",
+      "input": {
+        "resource": "telegram"
+      }
+    },
+    {
+      "id": "subscribe",
+      "operation": "subscribe",
+      "name": "@l10n:page.subscribe",
+      "input": {
+        "resource": "telegram",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "event": "$state.event",
+        "fields": "$state.fields",
+        "template": "$state.template",
+        "duration": "$state.duration"
+      }
+    },
+    {
+      "id": "unsubscribe",
+      "operation": "unsubscribe",
+      "name": "@l10n:page.unsubscribe",
+      "input": {
+        "resource": "telegram",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "subscription": "$state.subscription"
+      }
+    },
+    {
+      "id": "notify",
+      "operation": "notify",
+      "name": "@l10n:page.notify",
+      "input": {
+        "resource": "telegram",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "subscription": "$state.subscription",
+        "event": "$state.event",
+        "eventID": "$state.eventID",
+        "body": "$state.body"
+      }
+    },
+    {
+      "id": "reply",
+      "operation": "reply",
+      "name": "@l10n:page.reply",
+      "input": {
+        "resource": "telegram",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "eventID": "$state.eventID",
+        "body": "$state.body"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:view.telegram.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.telegram.setup"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.link"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.telegram.audience"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.privacy"
+    }
+  ]
+}

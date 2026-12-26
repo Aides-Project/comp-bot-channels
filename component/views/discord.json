@@ -1,0 +1,177 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.discord.name",
+  "accessibility": "@l10n:page.discord.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "proposal": "",
+    "sender": "",
+    "chat": "",
+    "guild": "",
+    "consent": false,
+    "binding": "",
+    "muted": false,
+    "message": "",
+    "bot": "",
+    "event": "",
+    "fields": "",
+    "template": "",
+    "duration": "",
+    "subscription": "",
+    "eventID": "",
+    "body": ""
+  },
+  "actions": [
+    {
+      "id": "bindcode",
+      "operation": "bindcode",
+      "name": "@l10n:page.bindcode",
+      "input": {
+        "resource": "discord"
+      }
+    },
+    {
+      "id": "confirm",
+      "operation": "confirm",
+      "name": "@l10n:page.confirm",
+      "input": {
+        "resource": "discord",
+        "proposal": "$state.proposal",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "guild": "$state.guild",
+        "consent": "$state.consent"
+      }
+    },
+    {
+      "id": "inbox",
+      "operation": "inbox",
+      "name": "@l10n:page.inbox",
+      "input": {
+        "resource": "discord"
+      }
+    },
+    {
+      "id": "mute",
+      "operation": "mute",
+      "name": "@l10n:page.mute",
+      "input": {
+        "resource": "discord",
+        "binding": "$state.binding",
+        "muted": "$state.muted"
+      }
+    },
+    {
+      "id": "unbind",
+      "operation": "unbind",
+      "name": "@l10n:page.unbind",
+      "input": {
+        "resource": "discord",
+        "binding": "$state.binding"
+      }
+    },
+    {
+      "id": "dismiss",
+      "operation": "dismiss",
+      "name": "@l10n:page.dismiss",
+      "input": {
+        "resource": "discord",
+        "message": "$state.message"
+      }
+    },
+    {
+      "id": "outbox",
+      "operation": "outbox",
+      "name": "@l10n:page.outbox",
+      "input": {
+        "resource": "discord"
+      }
+    },
+    {
+      "id": "subscribe",
+      "operation": "subscribe",
+      "name": "@l10n:page.subscribe",
+      "input": {
+        "resource": "discord",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "event": "$state.event",
+        "fields": "$state.fields",
+        "template": "$state.template",
+        "duration": "$state.duration",
+        "guild": "$state.guild"
+      }
+    },
+    {
+      "id": "unsubscribe",
+      "operation": "unsubscribe",
+      "name": "@l10n:page.unsubscribe",
+      "input": {
+        "resource": "discord",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "subscription": "$state.subscription",
+        "guild": "$state.guild"
+      }
+    },
+    {
+      "id": "notify",
+      "operation": "notify",
+      "name": "@l10n:page.notify",
+      "input": {
+        "resource": "discord",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "subscription": "$state.subscription",
+        "event": "$state.event",
+        "eventID": "$state.eventID",
+        "body": "$state.body",
+        "guild": "$state.guild"
+      }
+    },
+    {
+      "id": "reply",
+      "operation": "reply",
+      "name": "@l10n:page.reply",
+      "input": {
+        "resource": "discord",
+        "binding": "$state.binding",
+        "bot": "$state.bot",
+        "sender": "$state.sender",
+        "chat": "$state.chat",
+        "eventID": "$state.eventID",
+        "body": "$state.body",
+        "guild": "$state.guild"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:view.discord.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.discord.setup"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.link"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.discord.audience"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.privacy"
+    }
+  ]
+}

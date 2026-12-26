@@ -44,5 +44,6 @@
   "ui.status.connecting": "连接中",
   "ui.status.offline": "已离线",
   "ui.status.conflict": "有其他接收端正在运行",
-  "ui.status.paused": "已暂停"
+  "ui.status.paused": "已暂停",
+  "skill.bot-channels.name": "机器人通知指引"
 }

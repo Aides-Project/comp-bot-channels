@@ -61,5 +61,22 @@
         "connector:telegram"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "bot-channels",
+      "name": "Guide me through bot notifications",
+      "entry": "skills/bot-channels/SKILL.md",
+      "aliases": [
+        "Discord notification",
+        "Telegram notification",
+        "机器人通知指引",
+        "频道订阅提醒"
+      ],
+      "examples": [
+        "Tell my subscribed channel the project is complete.",
+        "给我订阅的频道发项目完成提醒"
+      ]
+    }
   ]
 }

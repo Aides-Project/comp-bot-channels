@@ -44,5 +44,6 @@
   "ui.status.connecting": "Connecting",
   "ui.status.offline": "Offline",
   "ui.status.conflict": "Another receiver is active",
-  "ui.status.paused": "Paused"
+  "ui.status.paused": "Paused",
+  "skill.bot-channels.name": "Guide me through bot notifications"
 }

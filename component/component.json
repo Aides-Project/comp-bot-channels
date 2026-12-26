@@ -25,5 +25,23 @@
       "name": "Telegram",
       "entry": "connector/telegram.json"
     }
+  ],
+  "views": [
+    {
+      "id": "discord",
+      "name": "Discord inbox",
+      "entry": "views/discord.json",
+      "requires": [
+        "connector:discord"
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram inbox",
+      "entry": "views/telegram.json",
+      "requires": [
+        "connector:telegram"
+      ]
+    }
   ]
 }

@@ -27,5 +27,22 @@
   "page.subscribe": "预览订阅",
   "page.unsubscribe": "取消订阅",
   "page.notify": "预览通知",
-  "page.reply": "预览回复"
+  "page.reply": "预览回复",
+  "widget.discord.name": "Discord 状态",
+  "widget.telegram.name": "Telegram 状态",
+  "tile.discord.access": "Discord 接收状态、待处理来信数和发送结果未知数。打开 Discord 收件箱查看详情。",
+  "tile.telegram.access": "Telegram 接收状态、待处理来信数和发送结果未知数。打开 Telegram 收件箱查看详情。",
+  "tile.empty": "打开收件箱查看绑定与回执。",
+  "tile.error": "请检查工作区主机和机器人的接收权限，然后刷新。",
+  "tile.status": "接收状态",
+  "tile.pending": "待处理来信",
+  "tile.unknown": "发送结果未知",
+  "tile.gap": "可能漏收",
+  "tile.updated": "接收状态更新时间",
+  "tile.scope": "只统计有权查看的发送记录。零条不代表已送达。",
+  "ui.status.ready": "已连接",
+  "ui.status.connecting": "连接中",
+  "ui.status.offline": "已离线",
+  "ui.status.conflict": "有其他接收端正在运行",
+  "ui.status.paused": "已暂停"
 }

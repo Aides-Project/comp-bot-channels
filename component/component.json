@@ -43,5 +43,23 @@
         "connector:telegram"
       ]
     }
+  ],
+  "widgets": [
+    {
+      "id": "discord",
+      "name": "Discord status",
+      "entry": "widgets/discord.json",
+      "requires": [
+        "connector:discord"
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram status",
+      "entry": "widgets/telegram.json",
+      "requires": [
+        "connector:telegram"
+      ]
+    }
   ]
 }

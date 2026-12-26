@@ -27,5 +27,22 @@
   "page.subscribe": "Review subscription",
   "page.unsubscribe": "Unsubscribe",
   "page.notify": "Review notification",
-  "page.reply": "Review reply"
+  "page.reply": "Review reply",
+  "widget.discord.name": "Discord status",
+  "widget.telegram.name": "Telegram status",
+  "tile.discord.access": "Discord connection, inbox and delivery counts. Open the Discord inbox for details.",
+  "tile.telegram.access": "Telegram connection, inbox and delivery counts. Open the Telegram inbox for details.",
+  "tile.empty": "Open the inbox to check bindings and receipts.",
+  "tile.error": "Check the workspace host and the bot’s receiving permission, then refresh.",
+  "tile.status": "Receiver",
+  "tile.pending": "Pending messages",
+  "tile.unknown": "Unconfirmed sends",
+  "tile.gap": "Possible missed messages",
+  "tile.updated": "Receiver last updated",
+  "tile.scope": "Only visible sends count. Zero does not confirm delivery.",
+  "ui.status.ready": "Connected",
+  "ui.status.connecting": "Connecting",
+  "ui.status.offline": "Offline",
+  "ui.status.conflict": "Another receiver is active",
+  "ui.status.paused": "Paused"
 }

@@ -3,7 +3,7 @@
   "id": "bot-channels",
   "name": "Bot Channels",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Receive Discord and Telegram commands and review each reply or status notification before sending.",
   "license": "MIT",
   "keywords": [
@@ -18,12 +18,12 @@
     {
       "id": "discord",
       "name": "Discord",
-      "entry": "connector/discord.json"
+      "entry": "connectors/discord.json"
     },
     {
       "id": "telegram",
       "name": "Telegram",
-      "entry": "connector/telegram.json"
+      "entry": "connectors/telegram.json"
     }
   ],
   "views": [

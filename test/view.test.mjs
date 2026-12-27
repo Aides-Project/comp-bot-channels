@@ -9,7 +9,7 @@ const viewOps = ['bindcode', 'confirm', 'inbox', 'mute', 'unbind', 'dismiss',
 
 for (const source of ['discord', 'telegram']) {
   const page = read('views/' + source + '.json')
-  const { operations } = read('connector/' + source + '.json')
+  const { operations } = read('connectors/' + source + '.json')
   const allowed = operations.filter(op => op.availability.includes('view'))
 
   test(source + ' has a passive setup preview and no implicit requests or Chat projection', () => {

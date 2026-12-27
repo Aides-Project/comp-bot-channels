@@ -40,7 +40,7 @@ Check that the event actually happened. Choose the matching subscription and ent
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4, host service v1, ecosystemServices v2 and serviceGroups v1 on both ends. Both dedicated adapters must be supported by the build. Use an approved catalog in production. Provider approval remains pending.
+Use Aides 0.8.6 or later with presentation 4, host service v1, ecosystemServices v2 and serviceGroups v1 on both ends. Both dedicated adapters must be supported by the build. Use an approved catalog in production. Provider approval remains pending.
 
 Keep the workspace host online. Discord needs registered commands and Gateway access. Outbound messages require a server-installed bot with channel permissions. **Everyone with access to that text channel can see the message.** A Discord direct chat accepts commands only. Telegram requires a user-started private chat and an exclusive long-poll consumer. No component purchase is required. Check provider limits, terms and any operator costs separately.
 

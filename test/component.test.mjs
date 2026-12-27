@@ -15,17 +15,17 @@ const read = entry => JSON.parse(readFileSync(new URL('../component/' + entry, i
 test('stable identity, host minimum and independent source declarations', () => {
   assert.equal(manifest.id, 'bot-channels')
   assert.equal(manifest.version, '1.0.0')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.equal(manifest.schemaVersion, 1)
   assert.deepEqual(manifest.connectors.map(c => c.id), Object.keys(providers))
   for (const connector of manifest.connectors) {
-    assert.equal(connector.entry, 'connector/' + connector.id + '.json')
+    assert.equal(connector.entry, 'connectors/' + connector.id + '.json')
     assert.equal(connector.requires, undefined)
   }
 })
 
 for (const [id,origin] of Object.entries(providers)) {
-  const connector = read('connector/' + id + '.json')
+  const connector = read('connectors/' + id + '.json')
   const ops = Object.fromEntries(connector.operations.map(o => [o.id, o]))
   test(id + ' binds one fixed resource to a single host profile', () => {
     assert.deepEqual(connector.connections, [{id, origin}])

@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -129,6 +130,28 @@ try {
     assert.equal(copy['tile.scope'], undefined)
   }
 
+  async function bindSurface(binding) {
+    await change('bind', { binding })
+    const current = await catalog()
+    const matches = current.bindings.filter(b => b.area === area && b.installation === installation &&
+      b.kind === binding.kind && b.entry === binding.entry && b.connector === binding.connector)
+    assert.equal(matches.length, 1)
+    const [row] = matches
+    const scope = { area, binding: row.id, version: row.version, presentationVersion: 4 }
+    if (row.kind === 'widget') {
+      const req = planWidgetPlacement(current, row, randomUUID().toUpperCase())
+      if (req) {
+        assert.equal(await api('page', scope, true), 403)
+        const receipt = await api('widgetLayout', req)
+        const placed = await catalog()
+        checkWidgetPlacement(placed, req, receipt)
+        console.log(row.entry, 'hidden page denied and placement verified')
+        return { current: placed, scope }
+      }
+    }
+    return { current, scope }
+  }
+
   for (const { id: entry, entry: definition } of manifest.connectors) {
     const other = entry === 'discord' ? 'telegram' : 'discord'
     const ops = read(definition).operations
@@ -150,10 +173,7 @@ try {
       const surface = { area, installation, kind, entry, enabled: true, connector: connector.id }
       const wrong = await change('bind', { binding: { ...surface, entry: other } }, true)
       assert.equal((await catalog()).bindings.length, 1)
-      await change('bind', { binding: surface })
-      const current = await catalog()
-      const row = current.bindings.find(b => b.kind === kind)
-      const scope = { area, binding: row.id, version: row.version, presentationVersion: 4 }
+      const { current, scope } = await bindSurface(surface)
       const { page } = await api('page', scope)
       const expected = read(kind + 's/' + entry + '.json')
       if (kind === 'widget') delete expected.widgetPresentation
@@ -175,7 +195,7 @@ try {
       assert.equal(denied, 403)
       const cross = await api('invoke', { ...input, requestID: randomUUID().toUpperCase(),
         operation: kind === 'widget' ? 'inbox' : 'status' }, true)
-      await change('remove', { binding: row.id })
+      await change('remove', { binding: scope.binding })
       assert.equal(await api('page', scope, true), 403)
       const [closed] = (await catalog()).installations
       assert.deepEqual(closed.widgetTemplates, templates)
@@ -208,9 +228,8 @@ try {
     assert.equal(connector.connection, connection)
     const requests = []
     for (const [kind, operation] of [['view','inbox'], ['widget','status']]) {
-      await change('bind', { binding: { ...base, kind, connector: connector.id } })
-      const row = (await catalog()).bindings.find(b => b.kind === kind && b.entry === entry)
-      const request = { area, binding:row.id, version:row.version, presentationVersion:4, operation,
+      const { scope: pageScope } = await bindSurface({ ...base, kind, connector: connector.id })
+      const request = { ...pageScope, operation,
         input: { resource: entry }, source: operation, readOnly: kind === 'widget', timeZone:'UTC', locale:'en' }
       requests.push(request)
       token = entry === 'discord' ? peer.token : host.token
@@ -219,7 +238,7 @@ try {
       if (kind === 'view') {
         assert.equal(result.status, 'waiting')
         assert.ok(result.approval)
-        const scope = { area, binding:row.id, version:row.version, presentationVersion:4, approval:result.approval }
+        const scope = { ...pageScope, approval:result.approval }
         const origin = token
         token = origin === host.token ? peer.token : host.token
         const review = await api('approve', { ...scope, inspect:true })

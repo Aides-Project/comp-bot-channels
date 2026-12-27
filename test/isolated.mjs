@@ -19,7 +19,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'bot-channels')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -91,8 +91,30 @@ try {
   assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
   const read = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
   const languages = installed.languages.map(lang => [lang, read('locales/' + lang + '.json')])
+  // Gallery samples and their translations are available without a binding.
+  // The template must never include a live source, target or operation.
+  const templates = Object.fromEntries(manifest.widgets.map(({ id, entry }) => {
+    const { size, widgetPresentation } = read(entry)
+    return [id, { size, widgetPresentation }]
+  }))
+  assert.deepEqual(installed.widgetTemplates, templates)
+  const olderRequest = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete olderRequest.hostCapabilities.widgetPresentation
+  const [older] = (await call('components/manage', olderRequest)).installations
+  assert.equal(older.widgetTemplates, undefined)
+  assert.equal(older.hostRequirements.widgetPresentation, undefined)
   for (const [lang, names] of languages) {
     const copy = installed.locales[lang]
+    for (const { widgetPresentation } of Object.values(templates)) {
+      for (const row of widgetPresentation.sample.rows) {
+        for (const ref of Object.values(row)) {
+          const key = ref.slice('@l10n:'.length)
+          assert.ok(names[key])
+          assert.equal(copy[key], names[key])
+          assert.equal(older.locales[lang][key], undefined)
+        }
+      }
+    }
     for (const group of ['connectors', 'views', 'widgets', 'skills']) {
       for (const item of manifest[group]) {
         const key = group.slice(0, -1) + '.' + item.id + '.name'
@@ -104,7 +126,7 @@ try {
       assert.equal(copy[key], names[key])
     }
     assert.equal(copy['page.inbox'], undefined)
-    assert.equal(copy['tile.pending'], undefined)
+    assert.equal(copy['tile.scope'], undefined)
   }
 
   for (const { id: entry, entry: definition } of manifest.connectors) {
@@ -133,9 +155,11 @@ try {
       const row = current.bindings.find(b => b.kind === kind)
       const scope = { area, binding: row.id, version: row.version, presentationVersion: 4 }
       const { page } = await api('page', scope)
-      assert.deepEqual(page, read(kind + 's/' + entry + '.json'))
+      const expected = read(kind + 's/' + entry + '.json')
+      if (kind === 'widget') delete expected.widgetPresentation
+      assert.deepEqual(page, expected)
       const [active] = current.installations
-      const key = kind === 'view' ? 'page.inbox' : 'tile.pending'
+      const key = kind === 'view' ? 'page.inbox' : 'tile.scope'
       for (const [lang, names] of languages) {
         const copy = active.locales[lang]
         assert.equal(copy[key], names[key])
@@ -154,7 +178,11 @@ try {
       await change('remove', { binding: row.id })
       assert.equal(await api('page', scope, true), 403)
       const [closed] = (await catalog()).installations
-      for (const [lang] of languages) assert.equal(closed.locales[lang][key], undefined)
+      assert.deepEqual(closed.widgetTemplates, templates)
+      for (const [lang, names] of languages) {
+        assert.equal(closed.locales[lang][key], undefined)
+        assert.equal(closed.locales[lang]['tile.pending'], names['tile.pending'])
+      }
       console.log(entry, kind, { unknownAccount: bad, wrongSource: wrong,
         unconnected: denied, wrongOperation: cross, removedPage: 403 })
     }

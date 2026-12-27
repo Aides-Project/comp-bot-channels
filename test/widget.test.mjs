@@ -18,6 +18,24 @@ for (const id of ['discord', 'telegram']) {
   const connector = load(manifest.connectors.find(item => item.id === id).entry)
   const op = connector.operations.find(item => item.id === 'status')
 
+  test(id + ' previews three sizes with source-specific synthetic counts and no inbox data', () => {
+    assert.equal(card.size, 'medium')
+    const { version, variants, sample } = card.widgetPresentation
+    assert.equal(version, 1)
+    assert.deepEqual(variants, {small: {maxRows: 1}, medium: {maxRows: 3}, large: {maxRows: 6}})
+    const fields = ['pending', 'status', 'unknown', 'updated']
+    assert.deepEqual(sample.rows, fields.map(field => ({
+      title: '@l10n:tile.' + field,
+      value: field === 'status'
+        ? '@l10n:ui.status.' + (id === 'discord' ? 'ready' : 'connecting')
+        : '@l10n:widget.' + id + '.sample.' + field
+    })))
+    for (const dict of [en, zh]) {
+      const count = dict[sample.rows[0].value.slice(6)]
+      assert.equal(parseInt(count, 10), id === 'discord' ? 4 : 2)
+    }
+  })
+
   test(id + ' reads only the local projection and navigates only to its own inbox', () => {
     assert.deepEqual(entry.requires, ['connector:' + id])
     assert.equal(card.presentationVersion, 4)

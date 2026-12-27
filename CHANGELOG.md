@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview the Discord and Telegram status widgets in three sizes using sample counts and connection states, even offline.
+
+### Upgrade
+
+- Use Aides 0.8.6 or later on the host and clients. Existing bindings and permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added

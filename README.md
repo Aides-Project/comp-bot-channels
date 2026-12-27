@@ -14,7 +14,7 @@ Receive Discord slash commands or Telegram private submissions in an Area. Revie
 
 ## Getting started
 
-Static previews show setup instructions. Open the installed inbox on a compatible client to bind a chat and review messages.
+The inbox preview shows setup instructions. In **Edit widgets**, preview Discord and Telegram separately at small (1×1), medium (2×1, the default) or large (2×2) size. These examples use fictional counts and connection states without reading either inbox. Open the installed inbox on a compatible client to bind a chat and review messages.
 
 1. Follow the [operator guide](docs/setup.md). In Settings → Accounts, connect the dedicated bot using its stable numeric user ID and bot credential. Keep credentials out of Chat. Choose `bot.receive` for inbox access. Add `bot.send` separately to manage subscriptions and send.
 2. Enable Bot Channels in the intended Area. Select that source and account, keep **Read inbox** available and allow only the other actions you need. The resource is fixed to `discord` or `telegram`. Leave the unused source off.

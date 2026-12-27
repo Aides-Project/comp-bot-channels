@@ -1,5 +1,22 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        { "title": "@l10n:tile.pending", "value": "@l10n:widget.discord.sample.pending" },
+        { "title": "@l10n:tile.status", "value": "@l10n:ui.status.ready" },
+        { "title": "@l10n:tile.unknown", "value": "@l10n:widget.discord.sample.unknown" },
+        { "title": "@l10n:tile.updated", "value": "@l10n:widget.discord.sample.updated" }
+      ]
+    }
+  },
   "title": "@l10n:widget.discord.name",
   "accessibility": "@l10n:tile.discord.access",
   "target": "discord",
